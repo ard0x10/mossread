@@ -115,10 +115,12 @@ function serviceWorker(): Plugin {
 
     generateBundle(_options, bundle) {
       // Files in public/ (manifest, icons) are copied as they are and never enter the bundle.
+      // The link preview image is only for other sites, so readers do not store it.
       const publicRoot = fileURLToPath(new URL('./public/', import.meta.url))
       const publicFiles = (readdirSync(publicRoot, { recursive: true }) as string[])
         .filter((name) => statSync(join(publicRoot, name)).isFile())
         .map((name) => name.split(sep).join('/'))
+        .filter((name) => name !== 'og.png')
         .sort()
       const files = Object.keys(bundle)
         .filter((name) => !name.endsWith('.map') && !name.startsWith('ocr/'))
